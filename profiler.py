@@ -46,3 +46,14 @@ class Profiler:
                     pass
 
 
+ if __name__ == "__main__":
+    profiler = Profiler()
+    profiler.start()
+    try:
+        runpy.run_path(sys.argv[1], run_name="__main__")
+    finally:
+        profiler.stop()
+        report(profiler.counts)
+        print("\nWaiting async tasks (samples):")
+        for (name, stack), hits in profiler.task_counts.most_common(5):
+            print(hits, name, " -> ".join(stack))
